@@ -1,86 +1,124 @@
+# Software Delivery & Quality Dashboard (Power BI)
 
-# Software Release Performance Dashboard
+A 3-page Power BI report that shows whether a software company ships on time, ships with good quality, and what production failures cost. Built for **[CHALLENGE NAME, MONTH YEAR]** using the dataset provided by the challenge.
 
-## Project Overview
+![Page 1 - Delivery Timing](screenshots/page1-delivery-timing.png)
 
-This project is an interactive Power BI dashboard designed to analyse software release performance, delivery efficiency, automation, and production incidents.
+## Business questions
 
-The dashboard provides insights into release trends, delayed releases, automation performance, and incident resolution to help monitor software delivery and operational performance.
+1. Do releases ship on or before the planned date, and which teams fall behind?
+2. Is testing good enough, and does test automation affect failures and defects?
+3. How many production incidents happen, how long do they take to resolve, and what does the downtime cost?
 
-## Dashboard Pages
+## Dataset
 
-### 1. Release Performance
-- Total release performance analysis.
-- On-time releases compared with the target.
-- Delayed release analysis.
-- Average release delay.
-- Release trends and performance breakdowns.
+- Source: [LINK TO CHALLENGE / DATASET PAGE]
+- 643 releases from January 2024 to December 2025
+- 15 teams, 36 products, 6,226 release items
+- 7 benchmark targets (for example 90% on-time releases, 5% test failure rate, 2 hours resolution time)
 
-### 2. Automation & Operations
-- Automation rate analysis.
-- Release and operational performance.
-- Performance breakdowns across different dimensions.
+## Data model
 
-### 3. Production Incident Performance
-- Production incident analysis.
-- Average incident resolution time.
-- Incident resolution performance compared with benchmarks.
-- Operational reliability analysis.
+Star schema built in Power BI:
 
-## Key Features
+- **Fact table:** `FactReleasePerformance` (one row per release)
+- **Dimensions:** `DimDate`, `DimProduct`, `DimTeam`, `DimRelease` (Major, Minor, Patch)
+- **Lookup tables:** `DowntimeCost` (cost per minute by product), `Benchmarks` (target values), `ReleaseItems`
+- 7 relationships, including an inactive relationship on the planned release date
 
-- Interactive Power BI visualisations.
-- Dynamic filters and slicers.
-- Release performance tracking.
-- Benchmark and target comparisons.
-- DAX-based calculations and measures.
-- Date, team, product, module, and release-type analysis.
+## Report pages
 
-## Data Model
+| Page | Focus | What it shows |
+|------|-------|---------------|
+| 1. Delivery Timing | Are releases on time? | Total, early, on-time and delayed releases, average delay, on-time % gauge against target, on-time % by team and quarter, delay bands, releases by type |
+| 2. Testing Quality | Is quality good enough? | Automation rate, test failure rate, production defects per release, defect escape rate, fail rate by product and month, features vs pre-release defects |
+| 3. Incidents & Cost | What do failures cost? | Incidents per release, resolution hours, downtime minutes and cost, cost by product, module, team and quarter |
 
-The project uses the following tables:
+All pages have product, team and year filters and navigation buttons.
 
-| Table Name | Description |
-|---|---|
-| FactReleasePerformance | Main fact table for release and incident performance |
-| DimDate | Date and calendar information |
-| DimRelease | Release-related information |
-| DimTeam | Team-related information |
-| DimProduct | Product and module information |
-| Benchmarks | Performance targets and benchmark values |
-| ReleaseItems | Release item details |
-| DowntimeCost | Downtime cost information |
+![Page 2 - Testing Quality](screenshots/page2-testing-quality.png)
+![Page 3 - Incidents and Cost](screenshots/page3-incidents-cost.png)
 
-## Tools & Technologies
+## Key findings
 
-- Microsoft Power BI Desktop
-- DAX (Data Analysis Expressions)
-- Data Modelling
-- Data Visualisation
-- Business Intelligence
+- **Delivery:** only about 65% of releases shipped on or before the planned date, against a 90% target. The 222 late releases were about 4.1 days late on average, against a 3-day benchmark.
+- **Quality:** the test failure rate was 4.1%, inside the 5% target, but about 30% of all defects escaped to production.
+- **Automation matters:** releases with 70% automation or less had a 5.4% test failure rate against 3.4% for the others, and 0.41 production incidents per release against 0.30.
+- **Cost:** downtime totalled 11,632 minutes, about $2.95M. Two products (Core and BillingPro) made up about 72% of that cost, and one team (Atlas) about 28%.
+- **Weakest teams on delivery:** Pulse, Vertex, Orion and Titan had on-time rates between 31% and 47%.
 
-## Project Structure
+## DAX highlights
 
-```text
-Software-Release-Analysis/
-│
+The report uses 165 measures. Many of them drive dynamic titles, KPI badges and conditional colours. Three of the analytical ones:
+
+```DAX
+Defect Escape Rate =
+DIVIDE (
+    SUM ( FactReleasePerformance[Production Defects] ),
+    SUM ( FactReleasePerformance[Pre-release Defects] )
+        + SUM ( FactReleasePerformance[Production Defects] )
+)
+```
+Share of all defects that were only found after release.
+
+```DAX
+Resolution Hours Calc =
+DIVIDE (
+    SUMX (
+        FactReleasePerformance,
+        FactReleasePerformance[Avg Incident Resolution Hours]
+            * FactReleasePerformance[Production Incidents]
+    ),
+    SUM ( FactReleasePerformance[Production Incidents] )
+)
+```
+A weighted average, so releases with more incidents count for more than releases with one.
+
+```DAX
+Total Downtime Cost =
+SUMX (
+    FactReleasePerformance,
+    FactReleasePerformance[Downtime Minutes]
+        * LOOKUPVALUE (
+            DowntimeCost[Downtime Cost per Minute ($)],
+            DowntimeCost[Product ID], FactReleasePerformance[Product ID]
+        )
+)
+```
+Looks up each product's cost per minute and multiplies it by that release's downtime.
+
+Other techniques: `RANKX` and `TOPN` for highlighting the worst performers, `ALLSELECTED` for share-of-total, `LOOKUPVALUE` to compare against the benchmark table, and calculated columns for delay days and delay bands.
+
+## Tools
+
+Power BI Desktop, Power Query, DAX
+
+## Files
+
+```
+software-delivery-quality-powerbi/
+├── README.md
 ├── software.pbix
-└── README.md
+├── dashboard.pdf
+└── screenshots/
+    ├── page1-delivery-timing.png
+    ├── page2-testing-quality.png
+    └── page3-incidents-cost.png
 ```
 
-## How to Use
+## How to open
 
-1. Clone or download this repository.
-2. Open `software.pbix` using Microsoft Power BI Desktop.
-3. Explore the different dashboard pages.
-4. Use the available filters and slicers to analyse performance across different dimensions.
+1. Download `software.pbix`.
+2. Open it in Power BI Desktop (free from Microsoft).
+3. If Power BI asks about the data source, point it to the challenge dataset from the link above.
 
-**Note:** Data refresh may require access to the original data sources and appropriate credentials.
+Or just open `dashboard.pdf` to see all pages.
 
-## Project Objective
+## Notes
 
-The objective of this project is to demonstrate the use of Power BI for analysing software release performance, monitoring operational metrics, and presenting business insights through interactive dashboards.
+- The dataset came with the challenge and was already clean, so most of the work here is data modelling, DAX and dashboard design.
+- Walkthrough video: [YOUTUBE LINK, optional]
 
----
+## Author
 
-**Tools:** Power BI | DAX | Data Modelling | Data Visualisation
+Sunny Kashyap | [LinkedIn](LINK) | kashyapsunny0134@gmail.com
