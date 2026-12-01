@@ -12,7 +12,7 @@ A 3-page Power BI report that shows whether a software company ships on time, sh
 
 ## Dataset
 
-- Source: [https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/challenges/zoomcharts-power-bi-challenge-october-2026?_gl=1*4rgls7*_up*MQ..*_ga*MTEwMTIzNTY3Ni4xNzk2MTE4NDU3*_ga_4XDGB09EGV*czE3OTYxMTg0NTckbzEkZzAkdDE3OTYxMTg0NTckajYwJGwwJGgw]
+-Dataset:[ZoomCharts Power BI Challenge, October 2026](https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/challenges/zoomcharts-power-bi-challenge-october-2026).
 - 643 releases from January 2024 to December 2025
 - 15 teams, 36 products, 6,226 release items
 - 7 benchmark targets (for example 90% on-time releases, 5% test failure rate, 2 hours resolution time)
@@ -117,8 +117,7 @@ Or just open `dashboard.pdf` to see all pages.
 ## Notes
 
 - The dataset came with the challenge and was already clean, so most of the work here is data modelling, DAX and dashboard design.
-- Walkthrough video: [YOUTUBE LINK, optional]
 
 ## Author
 
-Sunny Kashyap | [LinkedIn](LINK) | kashyapsunny0134@gmail.com
+Sunny Kashyap | kashyapsunny0134@gmail.com
