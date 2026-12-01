@@ -1,6 +1,6 @@
 # Software Delivery & Quality Dashboard (Power BI)
 
-A 3-page Power BI report that shows whether a software company ships on time, ships with good quality, and what production failures cost. Built for **[CHALLENGE NAME, MONTH YEAR]** using the dataset provided by the challenge.
+A 3-page Power BI report that shows whether a software company ships on time, ships with good quality, and what production failures cost. Built for zoomcharts using the dataset provided by the challenge.
 
 ![Page 1 - Delivery Timing](screenshots/page1-delivery-timing.png)
 
@@ -12,7 +12,7 @@ A 3-page Power BI report that shows whether a software company ships on time, sh
 
 ## Dataset
 
-- Source: [LINK TO CHALLENGE / DATASET PAGE]
+- Source: [https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/challenges/zoomcharts-power-bi-challenge-october-2026?_gl=1*4rgls7*_up*MQ..*_ga*MTEwMTIzNTY3Ni4xNzk2MTE4NDU3*_ga_4XDGB09EGV*czE3OTYxMTg0NTckbzEkZzAkdDE3OTYxMTg0NTckajYwJGwwJGgw]
 - 643 releases from January 2024 to December 2025
 - 15 teams, 36 products, 6,226 release items
 - 7 benchmark targets (for example 90% on-time releases, 5% test failure rate, 2 hours resolution time)
